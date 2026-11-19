@@ -1,0 +1,140 @@
+{
+  "experiment_id": "A2_ext_div_signals",
+  "run_name": "exp_a2_ext_div_signals",
+  "baseline_benchmark": {
+    "oof_roc_auc": 0.7583328039821513,
+    "std_fold_roc_auc": 0.0032976632409872256,
+    "source": "reports/baseline_metrics.json"
+  },
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "oof_roc_auc": 0.7580352340716587,
+  "mean_fold_roc_auc": 0.7580439710332529,
+  "std_fold_roc_auc": 0.0037579480048329094,
+  "fold_roc_aucs": [
+    0.7540817136735541,
+    0.7599387644468405,
+    0.7641298131910027,
+    0.7542726831680637,
+    0.7577968806868036
+  ],
+  "delta_oof_auc": -0.00029756991049256776,
+  "delta_std": 0.0004602847638456838,
+  "promoted": false,
+  "verdict": "REJECTED",
+  "added_features": [
+    "EXT_DIFF_2_3",
+    "EXT_DIFF_1_2",
+    "EXT_DIFF_1_3",
+    "EXT_ABS_DIFF_2_3",
+    "EXT_MEAN_div_CREDIT_INCOME",
+    "EXT_MEAN_div_ANNUITY_INCOME",
+    "PAYMENT_RATE",
+    "CREDIT_MOD_1000_FLAG",
+    "GOODS_MOD_1000_FLAG",
+    "ANNUITY_MOD_100_FLAG",
+    "REGIONAL_PURCHASING_POWER",
+    "CREDIT_TO_REG_POP"
+  ],
+  "added_feature_count": 12,
+  "added_features_gain_share": 6.267580922837886,
+  "added_features_gain_ranking": [
+    {
+      "feature": "PAYMENT_RATE",
+      "mean_gain": 3953.081785488129,
+      "gain_pct": 1.507312347822313,
+      "overall_rank": 13,
+      "added_rank": 1
+    },
+    {
+      "feature": "EXT_MEAN_div_ANNUITY_INCOME",
+      "mean_gain": 2131.4555397510526,
+      "gain_pct": 0.8127252174987115,
+      "overall_rank": 26,
+      "added_rank": 2
+    },
+    {
+      "feature": "EXT_ABS_DIFF_2_3",
+      "mean_gain": 1915.9467216491698,
+      "gain_pct": 0.7305515817844053,
+      "overall_rank": 31,
+      "added_rank": 3
+    },
+    {
+      "feature": "EXT_DIFF_2_3",
+      "mean_gain": 1802.182549238205,
+      "gain_pct": 0.6871732377176736,
+      "overall_rank": 33,
+      "added_rank": 4
+    },
+    {
+      "feature": "REGIONAL_PURCHASING_POWER",
+      "mean_gain": 1788.7381960392,
+      "gain_pct": 0.6820468981464213,
+      "overall_rank": 34,
+      "added_rank": 5
+    },
+    {
+      "feature": "CREDIT_TO_REG_POP",
+      "mean_gain": 1383.0324422359465,
+      "gain_pct": 0.5273510619673851,
+      "overall_rank": 49,
+      "added_rank": 6
+    },
+    {
+      "feature": "EXT_MEAN_div_CREDIT_INCOME",
+      "mean_gain": 1280.5580031871796,
+      "gain_pct": 0.4882774996946788,
+      "overall_rank": 55,
+      "added_rank": 7
+    },
+    {
+      "feature": "EXT_DIFF_1_2",
+      "mean_gain": 1148.6182921886443,
+      "gain_pct": 0.4379688123595793,
+      "overall_rank": 61,
+      "added_rank": 8
+    },
+    {
+      "feature": "EXT_DIFF_1_3",
+      "mean_gain": 626.0447836875916,
+      "gain_pct": 0.23871123441113776,
+      "overall_rank": 98,
+      "added_rank": 9
+    },
+    {
+      "feature": "GOODS_MOD_1000_FLAG",
+      "mean_gain": 269.27289600372313,
+      "gain_pct": 0.10267390939653107,
+      "overall_rank": 122,
+      "added_rank": 10
+    },
+    {
+      "feature": "ANNUITY_MOD_100_FLAG",
+      "mean_gain": 93.23434247970582,
+      "gain_pct": 0.03555030816125699,
+      "overall_rank": 147,
+      "added_rank": 11
+    },
+    {
+      "feature": "CREDIT_MOD_1000_FLAG",
+      "mean_gain": 45.21056385040283,
+      "gain_pct": 0.017238813877792438,
+      "overall_rank": 156,
+      "added_rank": 12
+    }
+  ],
+  "feature_count": 181,
+  "categorical_feature_count": 8,
+  "best_iterations": [
+    404,
+    445,
+    770,
+    314,
+    396
+  ],
+  "mlflow_run_id": "e47a41a65279463990131bb7b5ad5061"
+}

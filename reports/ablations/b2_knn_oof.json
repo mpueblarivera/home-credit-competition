@@ -1,0 +1,92 @@
+{
+  "experiment_id": "B2_knn_oof",
+  "run_name": "exp_b2_knn_oof",
+  "baseline_benchmark": {
+    "oof_roc_auc": 0.7583328039821513,
+    "std_fold_roc_auc": 0.0032976632409872256,
+    "source": "reports/baseline_metrics.json"
+  },
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "oof_roc_auc": 0.7573075496890129,
+  "mean_fold_roc_auc": 0.7573641031709685,
+  "std_fold_roc_auc": 0.0026084478838515634,
+  "fold_roc_aucs": [
+    0.7555986253625014,
+    0.7583243652789105,
+    0.7605104658795004,
+    0.7532489665707215,
+    0.7591380927632088
+  ],
+  "delta_oof_auc": -0.001025254293138378,
+  "delta_std": -0.0006892153571356622,
+  "promoted": false,
+  "verdict": "REJECTED",
+  "added_features": [
+    "KNN_TARGET_MEAN_K30",
+    "KNN_DIST_MEAN_K30",
+    "KNN_TARGET_MEAN_K100",
+    "KNN_DIST_MEAN_K100",
+    "KNN_TARGET_MEAN_K500",
+    "KNN_DIST_MEAN_K500"
+  ],
+  "added_feature_count": 6,
+  "added_features_gain_share": 34.09611967812082,
+  "added_features_gain_ranking": [
+    {
+      "feature": "KNN_TARGET_MEAN_K500",
+      "mean_gain": 70659.58948726654,
+      "gain_pct": 26.231157776132797,
+      "overall_rank": 1,
+      "added_rank": 1
+    },
+    {
+      "feature": "KNN_TARGET_MEAN_K100",
+      "mean_gain": 15748.947218418121,
+      "gain_pct": 5.8465258897203185,
+      "overall_rank": 3,
+      "added_rank": 2
+    },
+    {
+      "feature": "KNN_DIST_MEAN_K500",
+      "mean_gain": 1781.2848692893983,
+      "gain_pct": 0.6612713828317467,
+      "overall_rank": 35,
+      "added_rank": 3
+    },
+    {
+      "feature": "KNN_DIST_MEAN_K30",
+      "mean_gain": 1282.1232312202453,
+      "gain_pct": 0.47596620657758204,
+      "overall_rank": 54,
+      "added_rank": 4
+    },
+    {
+      "feature": "KNN_DIST_MEAN_K100",
+      "mean_gain": 1277.333096885681,
+      "gain_pct": 0.4741879515606678,
+      "overall_rank": 55,
+      "added_rank": 5
+    },
+    {
+      "feature": "KNN_TARGET_MEAN_K30",
+      "mean_gain": 1096.3752749443054,
+      "gain_pct": 0.40701047129770973,
+      "overall_rank": 60,
+      "added_rank": 6
+    }
+  ],
+  "feature_count": 175,
+  "categorical_feature_count": 8,
+  "best_iterations": [
+    348,
+    666,
+    535,
+    439,
+    483
+  ],
+  "mlflow_run_id": "bdb2988be45c4772b9262348df1b8387"
+}

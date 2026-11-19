@@ -9,8 +9,8 @@ Plan de consolidación rápida sobre la rama `exp/retrain-v3-gbdt` (desde `main`
 
 ## Checklist de Seguimiento
 - [x] **1.1**: Implementación de `src/models/retrain_v3_best.py` + Re-entrenamiento `LightGBM` sobre `train_fe_v3.parquet`
-- [/] **2.1**: Re-entrenamiento Secuencial `XGBoost` sobre `train_fe_v3.parquet`
-- [ ] **3.1**: Re-entrenamiento Secuencial `CatBoost` sobre `train_fe_v3.parquet`
+- [x] **2.1**: Re-entrenamiento Secuencial `XGBoost` sobre `train_fe_v3.parquet`
+- [/] **3.1**: Re-entrenamiento Secuencial `CatBoost` sobre `train_fe_v3.parquet`
 - [ ] **4.1**: Actualización de Meta-Stacking OOF (`3-GBDT v3 + 3 Expertos`) y `submission.csv` Final
 
 ---
@@ -69,7 +69,7 @@ Plan de consolidación rápida sobre la rama `exp/retrain-v3-gbdt` (desde `main`
             "test -s reports/models/xgb_v3.json"
           ],
           "execution_prompt": "Contexto Operativo: Fase 2 (Sequential Retrain XGBoost v3) - Tarea 2.1 del plan ML-04-retrain-v3-ensemble.\n\nEjecuta `.venv/bin/python -m src.models.retrain_v3_best --family xgboost --run-name xgb_v3_best` y verifica que `output/oof_xgb_v3.parquet` (171,202 filas), `output/test_xgb_v3.parquet` (61,500 filas) y `reports/models/xgb_v3.json` se hayan generado correctamente. PROHIBIDO modificar código fuente o hacer `git commit`.\n\nReporta: (1) archivos generados, (2) resultado exacto de `acceptance_criteria`, (3) `oof_roc_auc` de `xgb_v3` vs `0.761861` (`xgb_v2`).",
-          "status": "in_progress"
+          "status": "completed"
         }
       ]
     },
@@ -94,7 +94,7 @@ Plan de consolidación rápida sobre la rama `exp/retrain-v3-gbdt` (desde `main`
             "test -s reports/models/catboost_v3.json"
           ],
           "execution_prompt": "Contexto Operativo: Fase 3 (Sequential Retrain CatBoost v3) - Tarea 3.1 del plan ML-04-retrain-v3-ensemble.\n\nEjecuta `.venv/bin/python -m src.models.retrain_v3_best --family catboost --run-name catboost_v3_best` y verifica que `output/oof_catboost_v3.parquet` (171,202 filas), `output/test_catboost_v3.parquet` (61,500 filas) y `reports/models/catboost_v3.json` se hayan generado correctamente. PROHIBIDO modificar código fuente o hacer `git commit`.\n\nReporta: (1) archivos generados, (2) resultado exacto de `acceptance_criteria`, (3) `oof_roc_auc` de `catboost_v3` vs `0.761339` (`catboost_v2`).",
-          "status": "pending"
+          "status": "in_progress"
         }
       ]
     },

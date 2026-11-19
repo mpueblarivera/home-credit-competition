@@ -1,0 +1,49 @@
+{
+  "run_name": "xgb_v3_best",
+  "model_family": "xgboost",
+  "n_splits": 5,
+  "seed": 42,
+  "source_optuna_report": "reports/models/xgb_optuna.json",
+  "datasets": {
+    "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+    "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+    "train_rows": 171202,
+    "train_cols": 182,
+    "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+    "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+    "test_rows": 61500,
+    "test_cols": 181
+  },
+  "best_params": {
+    "max_depth": 4,
+    "min_child_weight": 42,
+    "subsample": 0.7282266451527921,
+    "colsample_bytree": 0.6824279936868144,
+    "reg_alpha": 2.267398652378039,
+    "reg_lambda": 0.2880416977880551,
+    "gamma": 2.571172192068058
+  },
+  "oof_roc_auc": 0.7639315697363289,
+  "fold_roc_aucs": [
+    0.7616798349581692,
+    0.7634975538640537,
+    0.7692810974534339,
+    0.7609624503837165,
+    0.7644720616392265
+  ],
+  "mean_fold_roc_auc": 0.7639785996597199,
+  "std_fold_roc_auc": 0.002931650328511912,
+  "v2_optuna_oof_roc_auc": 0.7618610490847577,
+  "delta_vs_v2_optuna": 0.002070520651571206,
+  "best_iterations": [
+    1425,
+    1174,
+    1688,
+    1214,
+    1399
+  ],
+  "outputs": {
+    "oof_parquet": "output/oof_xgb_v3.parquet",
+    "test_parquet": "output/test_xgb_v3.parquet"
+  }
+}

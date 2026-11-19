@@ -1,0 +1,61 @@
+{
+  "run_name": "lgbm_optuna_v2",
+  "model_family": "lightgbm",
+  "n_trials": 25,
+  "n_splits": 5,
+  "seed": 42,
+  "datasets": {
+    "train_fe_v2_path": "data/processed/train_fe_v2.parquet",
+    "train_fe_v2_sha256": "882b09609f7d1392d8263a3bdbf4ae13fcd57fb75f0a056e5c6fc0c709e9a51f",
+    "train_rows": 171202,
+    "train_cols": 172,
+    "test_fe_v2_path": "data/processed/test_fe_v2.parquet",
+    "test_fe_v2_sha256": "0640133c0a88ccb9475ebb14f7b981e11b758f98613bc0581a32f73c0737bf15",
+    "test_rows": 61500,
+    "test_cols": 171
+  },
+  "tuning": {
+    "sampler": "TPESampler",
+    "tuning_learning_rate": 0.05,
+    "tuning_n_estimators": 2000,
+    "tuning_early_stopping_rounds": 100,
+    "best_optuna_cv_auc": 0.7600926708749833
+  },
+  "final_training": {
+    "learning_rate": 0.02,
+    "n_estimators": 4000,
+    "early_stopping_rounds": 150,
+    "best_iterations": [
+      886,
+      892,
+      1196,
+      968,
+      697
+    ]
+  },
+  "best_params": {
+    "num_leaves": 21,
+    "min_child_samples": 142,
+    "colsample_bytree": 0.5792033251757145,
+    "subsample": 0.8827617109523821,
+    "reg_alpha": 0.11591392506138877,
+    "reg_lambda": 13.888684059368456,
+    "max_bin": 310
+  },
+  "oof_roc_auc": 0.7606724610403082,
+  "fold_roc_aucs": [
+    0.7582049319359224,
+    0.7605954259590303,
+    0.7662764996425733,
+    0.7574538333849197,
+    0.7610839048757705
+  ],
+  "mean_fold_roc_auc": 0.7607229191596432,
+  "std_fold_roc_auc": 0.0030989031235310687,
+  "baseline_oof_roc_auc": 0.758333,
+  "auc_lift_vs_baseline": 0.002339461040308133,
+  "outputs": {
+    "oof_parquet": "output/oof_lgbm_optuna.parquet",
+    "test_parquet": "output/test_lgbm_optuna.parquet"
+  }
+}

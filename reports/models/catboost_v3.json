@@ -1,0 +1,47 @@
+{
+  "run_name": "catboost_v3_best",
+  "model_family": "catboost",
+  "n_splits": 5,
+  "seed": 42,
+  "source_optuna_report": "reports/models/catboost_optuna.json",
+  "datasets": {
+    "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+    "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+    "train_rows": 171202,
+    "train_cols": 182,
+    "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+    "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+    "test_rows": 61500,
+    "test_cols": 181
+  },
+  "best_params": {
+    "depth": 5,
+    "l2_leaf_reg": 13.365471083803445,
+    "random_strength": 4.552980336450013,
+    "bagging_temperature": 0.5873391364421598,
+    "rsm": 0.8202684377798708
+  },
+  "oof_roc_auc": 0.7640885543077106,
+  "fold_roc_aucs": [
+    0.7629832928340805,
+    0.7644409345896193,
+    0.7690445218271187,
+    0.7591687365597182,
+    0.7650804260577374
+  ],
+  "mean_fold_roc_auc": 0.7641435823736548,
+  "std_fold_roc_auc": 0.0031962685945756087,
+  "v2_optuna_oof_roc_auc": 0.7613392433148732,
+  "delta_vs_v2_optuna": 0.0027493109928373727,
+  "best_iterations": [
+    3114,
+    3007,
+    1996,
+    1160,
+    2408
+  ],
+  "outputs": {
+    "oof_parquet": "output/oof_catboost_v3.parquet",
+    "test_parquet": "output/test_catboost_v3.parquet"
+  }
+}

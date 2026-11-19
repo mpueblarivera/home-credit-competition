@@ -1,0 +1,49 @@
+{
+  "run_name": "lgbm_v3_best",
+  "model_family": "lightgbm",
+  "n_splits": 5,
+  "seed": 42,
+  "source_optuna_report": "reports/models/lgbm_optuna.json",
+  "datasets": {
+    "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+    "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+    "train_rows": 171202,
+    "train_cols": 182,
+    "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+    "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+    "test_rows": 61500,
+    "test_cols": 181
+  },
+  "best_params": {
+    "num_leaves": 21,
+    "min_child_samples": 142,
+    "colsample_bytree": 0.5792033251757145,
+    "subsample": 0.8827617109523821,
+    "reg_alpha": 0.11591392506138877,
+    "reg_lambda": 13.888684059368456,
+    "max_bin": 310
+  },
+  "oof_roc_auc": 0.7624730448854343,
+  "fold_roc_aucs": [
+    0.7599139876877918,
+    0.7622815465820625,
+    0.7679442072328003,
+    0.7603292008116261,
+    0.7621335181248516
+  ],
+  "mean_fold_roc_auc": 0.7625204920878265,
+  "std_fold_roc_auc": 0.00287120714756409,
+  "v2_optuna_oof_roc_auc": 0.7606724610403082,
+  "delta_vs_v2_optuna": 0.001800583845126158,
+  "best_iterations": [
+    706,
+    850,
+    1453,
+    978,
+    803
+  ],
+  "outputs": {
+    "oof_parquet": "output/oof_lgbm_v3.parquet",
+    "test_parquet": "output/test_lgbm_v3.parquet"
+  }
+}

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -81,9 +82,10 @@ def init_mlflow_run(
     experiment_name: str = "home-credit-default-risk",
     tracking_uri: str | None = None,
     tags: dict[str, str] | None = None,
-) -> Iterator[mlflow.ActiveRun]:
+) -> Generator[mlflow.ActiveRun]:
     """Context manager to configure MLflow tracking URI, experiment, and start a run."""
-    mlflow.set_tracking_uri(tracking_uri or "mlruns")
+    resolved_uri = tracking_uri or os.environ.get("MLFLOW_TRACKING_URI") or "sqlite:///mlflow.db"
+    mlflow.set_tracking_uri(resolved_uri)
     mlflow.set_experiment(experiment_name)
     with mlflow.start_run(run_name=run_name, tags=tags) as run:
         yield run

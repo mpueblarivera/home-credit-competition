@@ -1,3 +1,6 @@
+# Coding Agents
+.agents
+
 # Python & uv
 .venv/
 __pycache__/
@@ -20,6 +23,7 @@ mlflow.db
 *.db
 *.sqlite
 *.png
+mlflow.db*
 
 # OS
 .DS_Store

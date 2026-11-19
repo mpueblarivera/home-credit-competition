@@ -1,0 +1,124 @@
+{
+  "experiment_id": "C1_credit_profiles",
+  "run_name": "exp_c1_credit_profiles",
+  "baseline_benchmark": {
+    "oof_roc_auc": 0.759841,
+    "std_fold_roc_auc": 0.003595,
+    "source": "data/processed/train_fe_v2.parquet"
+  },
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "oof_roc_auc": 0.7619135451553726,
+  "mean_fold_roc_auc": 0.7619555257395605,
+  "std_fold_roc_auc": 0.0028580171259627125,
+  "fold_roc_aucs": [
+    0.7598527710054253,
+    0.7619187798758007,
+    0.7671734226467817,
+    0.7589240689481282,
+    0.7619085862216664
+  ],
+  "delta_oof_auc": 0.002072545155372585,
+  "delta_std": -0.0007369828740372876,
+  "promoted": true,
+  "verdict": "PROMOTED",
+  "added_features": [
+    "DOWN_PAYMENT_AMT",
+    "DOWN_PAYMENT_RATIO",
+    "CREDIT_GT_GOODS_FLAG",
+    "IMPLIED_TERM_MONTHS",
+    "NEAREST_STD_TERM",
+    "DIST_TO_STD_TERM",
+    "IMPLIED_TOTAL_INTEREST_RATE",
+    "IMPLIED_MONTHLY_SURCHARGE",
+    "PROFILE_EXACT_COUNT",
+    "DEMO_FIN_COUNT"
+  ],
+  "added_feature_count": 10,
+  "added_features_gain_share": 5.643088210820348,
+  "added_features_gain_ranking": [
+    {
+      "feature": "IMPLIED_MONTHLY_SURCHARGE",
+      "mean_gain": 6126.785876178741,
+      "gain_pct": 2.4396969254780005,
+      "overall_rank": 6,
+      "added_rank": 1
+    },
+    {
+      "feature": "DIST_TO_STD_TERM",
+      "mean_gain": 4486.133282756805,
+      "gain_pct": 1.786386173504165,
+      "overall_rank": 8,
+      "added_rank": 2
+    },
+    {
+      "feature": "DOWN_PAYMENT_RATIO",
+      "mean_gain": 1671.8248717308043,
+      "gain_pct": 0.6657236080924045,
+      "overall_rank": 31,
+      "added_rank": 3
+    },
+    {
+      "feature": "IMPLIED_TOTAL_INTEREST_RATE",
+      "mean_gain": 715.9612608909607,
+      "gain_pct": 0.28509703493121896,
+      "overall_rank": 67,
+      "added_rank": 4
+    },
+    {
+      "feature": "DOWN_PAYMENT_AMT",
+      "mean_gain": 543.9313946723938,
+      "gain_pct": 0.2165944392495831,
+      "overall_rank": 95,
+      "added_rank": 5
+    },
+    {
+      "feature": "IMPLIED_TERM_MONTHS",
+      "mean_gain": 541.2640907287598,
+      "gain_pct": 0.2155323141219692,
+      "overall_rank": 96,
+      "added_rank": 6
+    },
+    {
+      "feature": "PROFILE_EXACT_COUNT",
+      "mean_gain": 77.07793159484864,
+      "gain_pct": 0.030692568099252734,
+      "overall_rank": 144,
+      "added_rank": 7
+    },
+    {
+      "feature": "DEMO_FIN_COUNT",
+      "mean_gain": 8.450860023498535,
+      "gain_pct": 0.003365147343754311,
+      "overall_rank": 167,
+      "added_rank": 8
+    },
+    {
+      "feature": "CREDIT_GT_GOODS_FLAG",
+      "mean_gain": 0.0,
+      "gain_pct": 0.0,
+      "overall_rank": 180,
+      "added_rank": 9
+    },
+    {
+      "feature": "NEAREST_STD_TERM",
+      "mean_gain": 0.0,
+      "gain_pct": 0.0,
+      "overall_rank": 179,
+      "added_rank": 10
+    }
+  ],
+  "feature_count": 180,
+  "categorical_feature_count": 8,
+  "best_iterations": [
+    330,
+    496,
+    503,
+    277,
+    385
+  ],
+  "mlflow_run_id": "83c48d9a2714438daa26bb2097d3cd24"
+}

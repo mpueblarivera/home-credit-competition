@@ -1,0 +1,161 @@
+{
+  "run_name": "no_ext_expert_v3",
+  "model_family": "lightgbm",
+  "expert_type": "no_ext_source",
+  "n_splits": 5,
+  "seed": 42,
+  "datasets": {
+    "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+    "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+    "train_rows": 171202,
+    "train_cols": 182,
+    "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+    "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+    "test_rows": 61500,
+    "test_cols": 181
+  },
+  "feature_selection": {
+    "feature_count": 141,
+    "excluded_ext_feature_count": 39,
+    "excluded_ext_features": [
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "EXT_SOURCE_MISSING_COUNT",
+      "EXT_SOURCE_MEAN",
+      "EXT_SOURCE_MIN",
+      "EXT_SOURCE_MAX",
+      "EXT_SOURCE_RANGE",
+      "EXT_SOURCE_STD",
+      "EXT_SOURCE_WEIGHTED",
+      "EXT_SOURCE_1_x_2",
+      "EXT_SOURCE_2_x_3",
+      "EXT_SOURCE_1_x_3",
+      "EXT_SOURCE_1_x_2_x_3",
+      "EXT_MEAN_div_CREDIT_ANNUITY",
+      "EXT_MEAN_x_AGE",
+      "EXT_MEAN_div_REGION_RATING",
+      "GRP_INC_TYPE_EXT_SOURCE_MEAN_MEAN",
+      "GRP_INC_TYPE_EXT_SOURCE_MEAN_STD",
+      "EXT_SOURCE_MEAN_TO_GRP_INC_TYPE_MEAN_RATIO",
+      "EXT_SOURCE_MEAN_MINUS_GRP_INC_TYPE_MEAN",
+      "GRP_EDU_TYPE_EXT_SOURCE_MEAN_STD",
+      "EXT_SOURCE_MEAN_TO_GRP_EDU_TYPE_MEAN_RATIO",
+      "EXT_SOURCE_MEAN_MINUS_GRP_EDU_TYPE_MEAN",
+      "GRP_OCC_TYPE_EXT_SOURCE_MEAN_MEAN",
+      "GRP_OCC_TYPE_EXT_SOURCE_MEAN_STD",
+      "EXT_SOURCE_MEAN_TO_GRP_OCC_TYPE_MEAN_RATIO",
+      "EXT_SOURCE_MEAN_MINUS_GRP_OCC_TYPE_MEAN",
+      "GRP_GEN_EDU_EXT_SOURCE_MEAN_MEAN",
+      "GRP_GEN_EDU_EXT_SOURCE_MEAN_STD",
+      "EXT_SOURCE_MEAN_TO_GRP_GEN_EDU_MEAN_RATIO",
+      "EXT_SOURCE_MEAN_MINUS_GRP_GEN_EDU_MEAN",
+      "EXT_SOURCE_1_OOF_HAT",
+      "EXT_SOURCE_1_IMPUTED",
+      "EXT_SOURCE_1_RESIDUAL",
+      "EXT_SOURCE_3_OOF_HAT",
+      "EXT_SOURCE_3_IMPUTED",
+      "EXT_SOURCE_3_RESIDUAL",
+      "EXT_SOURCE_IMPUTED_MEAN"
+    ]
+  },
+  "hyperparameters": {
+    "n_estimators": 3000,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "colsample_bytree": 0.75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 1.5,
+    "reg_lambda": 3.0,
+    "min_child_samples": 60,
+    "n_jobs": 4,
+    "verbose": -1,
+    "early_stopping_rounds": 100
+  },
+  "best_iterations": [
+    486,
+    632,
+    401,
+    575,
+    542
+  ],
+  "no_ext_oof_roc_auc": 0.7157614686515597,
+  "slice_auc_missing_ge_2": 0.718716065192893,
+  "slice_missing_ge_2_rows": 38728,
+  "fold_roc_aucs": [
+    0.7108359895427288,
+    0.7146672214106352,
+    0.7185627406561018,
+    0.7105543763939134,
+    0.7243449813783189
+  ],
+  "mean_fold_roc_auc": 0.7157930618763396,
+  "std_fold_roc_auc": 0.005178616729785092,
+  "top_15_features": [
+    {
+      "feature": "ORGANIZATION_TYPE",
+      "importance_gain": 20579.38372988701
+    },
+    {
+      "feature": "IMPLIED_MONTHLY_SURCHARGE",
+      "importance_gain": 13209.563489580154
+    },
+    {
+      "feature": "DIST_TO_STD_TERM",
+      "importance_gain": 8896.60493836403
+    },
+    {
+      "feature": "OCCUPATION_TYPE",
+      "importance_gain": 7072.752013015747
+    },
+    {
+      "feature": "ANNUITY_TO_GOODS_RATIO",
+      "importance_gain": 6858.965050315857
+    },
+    {
+      "feature": "DAYS_EMPLOYED",
+      "importance_gain": 6763.793377161026
+    },
+    {
+      "feature": "EMPLOYED_YEARS",
+      "importance_gain": 6667.345109701157
+    },
+    {
+      "feature": "CREDIT_TO_ANNUITY_RATIO",
+      "importance_gain": 5804.453426122665
+    },
+    {
+      "feature": "REGION_RATING_CLIENT",
+      "importance_gain": 5356.517587375641
+    },
+    {
+      "feature": "GRP_GEN_EDU_CREDIT_TO_ANNUITY_RATIO_MEAN",
+      "importance_gain": 4748.543776130677
+    },
+    {
+      "feature": "CREDIT_TO_GOODS_RATIO",
+      "importance_gain": 4338.836249542236
+    },
+    {
+      "feature": "REGION_POPULATION_RELATIVE",
+      "importance_gain": 4327.128400278091
+    },
+    {
+      "feature": "DAYS_BIRTH",
+      "importance_gain": 4121.065247201919
+    },
+    {
+      "feature": "DAYS_LAST_PHONE_CHANGE",
+      "importance_gain": 3949.9712344169616
+    },
+    {
+      "feature": "AGE_YEARS",
+      "importance_gain": 3909.065206956863
+    }
+  ],
+  "outputs": {
+    "oof_parquet": "output/oof_no_ext_expert.parquet",
+    "test_parquet": "output/test_no_ext_expert.parquet"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "run_name": "ensemble_v3",
+  "seed": 42,
+  "n_splits": 5,
+  "ml02_benchmark_oof_roc_auc": 0.76274,
+  "individual_oof_aucs": {
+    "lgbm": 0.7606724610403082,
+    "catboost": 0.7613392433148732,
+    "xgb": 0.7618610490847577,
+    "no_ext": 0.7157614686515597,
+    "regime_employed": 0.7602173824597325,
+    "regime_bureau": 0.7587263386636043,
+    "mlp": 0.7428021710637925
+  },
+  "spearman_correlation_matrix": {
+    "lgbm": {
+      "lgbm": 1.0,
+      "catboost": 0.9739648456320407,
+      "xgb": 0.9869391822019649,
+      "no_ext": 0.7444387619582902,
+      "regime_employed": 0.9786676280492312,
+      "regime_bureau": 0.9743210868040456,
+      "mlp": 0.8997494940789496
+    },
+    "catboost": {
+      "lgbm": 0.9739648456320407,
+      "catboost": 1.0,
+      "xgb": 0.9795647250753441,
+      "no_ext": 0.7346890753780857,
+      "regime_employed": 0.9609973152331113,
+      "regime_bureau": 0.9604753769677826,
+      "mlp": 0.9115538230351589
+    },
+    "xgb": {
+      "lgbm": 0.9869391822019649,
+      "catboost": 0.979564725075344,
+      "xgb": 1.0,
+      "no_ext": 0.7421060852329656,
+      "regime_employed": 0.9718341745722126,
+      "regime_bureau": 0.9688344315879026,
+      "mlp": 0.9028002178396887
+    },
+    "no_ext": {
+      "lgbm": 0.7444387619582902,
+      "catboost": 0.7346890753780857,
+      "xgb": 0.7421060852329656,
+      "no_ext": 1.0,
+      "regime_employed": 0.7403543160574044,
+      "regime_bureau": 0.7273612669772218,
+      "mlp": 0.6743821045733556
+    },
+    "regime_employed": {
+      "lgbm": 0.9786676280492312,
+      "catboost": 0.9609973152331113,
+      "xgb": 0.9718341745722126,
+      "no_ext": 0.7403543160574044,
+      "regime_employed": 1.0,
+      "regime_bureau": 0.9690319620035452,
+      "mlp": 0.8926772017671204
+    },
+    "regime_bureau": {
+      "lgbm": 0.9743210868040456,
+      "catboost": 0.9604753769677826,
+      "xgb": 0.9688344315879026,
+      "no_ext": 0.7273612669772218,
+      "regime_employed": 0.9690319620035452,
+      "regime_bureau": 1.0,
+      "mlp": 0.892867782627292
+    },
+    "mlp": {
+      "lgbm": 0.8997494940789496,
+      "catboost": 0.9115538230351589,
+      "xgb": 0.9028002178396887,
+      "no_ext": 0.6743821045733556,
+      "regime_employed": 0.8926772017671204,
+      "regime_bureau": 0.892867782627292,
+      "mlp": 1.0
+    }
+  },
+  "progressive_comparison": {
+    "M0_ml02_benchmark": {
+      "strategy": "weighted_rank_avg_3gbdt",
+      "oof_auc": 0.762740277296605,
+      "mean_weights": [
+        0.1695556294701916,
+        0.4093286149884957,
+        0.4211157555413127
+      ]
+    },
+    "M1_gbdt_plus_experts": {
+      "best_strategy": "logit_stacking",
+      "base_experts_oof_auc": 0.763893790035443,
+      "lift_vs_m0": 0.001153512738838014,
+      "strategies": {
+        "weighted_rank_avg": {
+          "oof_auc": 0.76370378126929,
+          "mean_weights": [
+            5.487911056932561e-06,
+            0.35720400638661154,
+            0.26789720437171116,
+            0.09861176947795283,
+            0.194699588135744,
+            0.08158194371692357
+          ]
+        },
+        "logit_stacking": {
+          "oof_auc": 0.763893790035443,
+          "mean_coefs": [
+            -0.03477441155166494,
+            0.3646883447237098,
+            0.32182283140828316,
+            0.13964210361081789,
+            0.19355967648259456,
+            0.085810834916848
+          ]
+        },
+        "conditional_regime_blending": {
+          "oof_auc": 0.7637046474113548,
+          "mean_regime_coefs": {
+            "emp_anom_0__ext_miss_lt2": [
+              0.07301754835617605,
+              0.28541421202510475,
+              0.35242949142547536,
+              0.11362746788911056,
+              0.1842394361957216,
+              0.051948607298088256
+            ],
+            "emp_anom_0__ext_miss_ge2": [
+              -0.3835280398569355,
+              0.45565365365673294,
+              0.41139754556934827,
+              0.24829236330998308,
+              0.2745242909909017,
+              0.08153560739952129
+            ],
+            "emp_anom_1__ext_miss_lt2": [
+              -0.09888234206983977,
+              0.5108112447285211,
+              0.10236937587186128,
+              0.2296893505917484,
+              0.17452934402357562,
+              0.26402641452097997
+            ],
+            "emp_anom_1__ext_miss_ge2": [
+              -0.04621560403489049,
+              0.7765675520872636,
+              -0.04908153398290381,
+              0.31528943482586447,
+              0.25979680520093046,
+              -0.11444884598621963
+            ]
+          }
+        }
+      }
+    },
+    "M2_plus_mlp_isolated": {
+      "strategy": "logit_stacking",
+      "mlp_stack_oof_auc": 0.763885507896749,
+      "delta_vs_m1": -8.28213869397132e-06,
+      "promotion_margin": 5e-05,
+      "mlp_promoted": false,
+      "status": "discarded_non_official"
+    }
+  },
+  "regime_slice_comparison": {
+    "M0": {
+      "global": 0.762740277296605,
+      "days_employed_anom_1": 0.7334671102247643,
+      "days_employed_anom_0": 0.762990461901498,
+      "ext_missing_ge_2": 0.7398788952933683,
+      "ext_missing_lt_2": 0.7688772079905748
+    },
+    "M1": {
+      "global": 0.763893790035443,
+      "days_employed_anom_1": 0.7361736563928607,
+      "days_employed_anom_0": 0.7640084825286708,
+      "ext_missing_ge_2": 0.7416555972926185,
+      "ext_missing_lt_2": 0.7698632355675085
+    },
+    "M2": {
+      "global": 0.763885507896749,
+      "days_employed_anom_1": 0.7361917468595686,
+      "days_employed_anom_0": 0.7639990523427711,
+      "ext_missing_ge_2": 0.741696792121982,
+      "ext_missing_lt_2": 0.7698419374296367
+    }
+  },
+  "champion_decision": {
+    "champion_stage": "M1",
+    "champion_label": "M1 Expert Meta-Ensemble (logit_stacking)",
+    "mlp_promoted": false,
+    "reason": "M2 (+MLP) OOF AUC (0.763886) did not exceed M1 (0.763894) by > 0.000050; MLP discarded as non-official experiment."
+  },
+  "final_oof_roc_auc": 0.763893790035443,
+  "lift_vs_ml02_benchmark": 0.0011537900354430253,
+  "submission_updated": true,
+  "submission_validation": {
+    "rows": 61500,
+    "cols": 2,
+    "null_count": 0,
+    "nan_count": 0,
+    "min_prob": 0.002799456036303658,
+    "max_prob": 0.7627295634344822,
+    "mean_prob": 0.08963519152714555,
+    "std_prob": 0.0907135842262955
+  }
+}

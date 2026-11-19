@@ -1,0 +1,132 @@
+{
+  "run_name": "regime_experts_v3",
+  "model_family": "lightgbm",
+  "expert_type": "regime_mixture_of_experts",
+  "n_splits": 5,
+  "seed": 42,
+  "datasets": {
+    "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+    "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+    "train_rows": 171202,
+    "train_cols": 182,
+    "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+    "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+    "test_rows": 61500,
+    "test_cols": 181,
+    "feature_count": 180
+  },
+  "hyperparameters": {
+    "small_regime": {
+      "n_estimators": 3000,
+      "learning_rate": 0.025,
+      "num_leaves": 15,
+      "min_child_samples": 80,
+      "colsample_bytree": 0.75,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "reg_alpha": 2.0,
+      "reg_lambda": 5.0,
+      "n_jobs": 4,
+      "verbose": -1,
+      "early_stopping_rounds": 100
+    },
+    "large_regime": {
+      "n_estimators": 3000,
+      "learning_rate": 0.03,
+      "num_leaves": 31,
+      "min_child_samples": 60,
+      "colsample_bytree": 0.75,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "reg_alpha": 1.5,
+      "reg_lambda": 3.0,
+      "n_jobs": 4,
+      "verbose": -1,
+      "early_stopping_rounds": 100
+    }
+  },
+  "experts": {
+    "regime_employed": {
+      "prediction_col": "pred_regime_employed",
+      "small_regime_definition": "DAYS_EMPLOYED_ANOM == 1 (DAYS_EMPLOYED is null in v3)",
+      "small_regime_rows": 30898,
+      "large_regime_rows": 140304,
+      "global_oof_roc_auc": 0.7602173824597325,
+      "slice_days_employed_anom_1_auc": 0.7278586367645,
+      "slice_days_employed_anom_0_auc": 0.7609654441605513,
+      "slice_ext_missing_ge_2_auc": 0.7370224777065858,
+      "fold_roc_aucs": [
+        0.7567705581733879,
+        0.75892995311793,
+        0.7654719218225945,
+        0.7579773641424639,
+        0.7620433683513995
+      ],
+      "mean_fold_roc_auc": 0.7602386331215552,
+      "std_fold_roc_auc": 0.00314635994355578,
+      "best_iterations_small_regime": [
+        144,
+        339,
+        433,
+        164,
+        207
+      ],
+      "best_iterations_large_regime": [
+        314,
+        391,
+        389,
+        473,
+        318
+      ]
+    },
+    "regime_bureau": {
+      "prediction_col": "pred_regime_bureau",
+      "small_regime_definition": "EXT_SOURCE_MISSING_COUNT >= 2",
+      "small_regime_rows": 38728,
+      "large_regime_rows": 132474,
+      "global_oof_roc_auc": 0.7587263386636043,
+      "slice_ext_missing_ge_2_auc": 0.7318073951815126,
+      "slice_ext_missing_lt_2_auc": 0.7659429326564534,
+      "slice_days_employed_anom_1_auc": 0.7291849374935581,
+      "fold_roc_aucs": [
+        0.7560891174209529,
+        0.758325801546435,
+        0.7646348611185441,
+        0.7548781337822178,
+        0.7598994520254699
+      ],
+      "mean_fold_roc_auc": 0.7587654731787239,
+      "std_fold_roc_auc": 0.0034118388497405916,
+      "best_iterations_small_regime": [
+        213,
+        364,
+        438,
+        254,
+        216
+      ],
+      "best_iterations_large_regime": [
+        357,
+        331,
+        349,
+        302,
+        321
+      ]
+    }
+  },
+  "reference_global_models": {
+    "lgbm_optuna": {
+      "global_oof_roc_auc": 0.7606724610403082,
+      "slice_days_employed_anom_1_auc": 0.7307653827362881,
+      "slice_ext_missing_ge_2_auc": 0.7367141759596637
+    },
+    "xgb_optuna": {
+      "global_oof_roc_auc": 0.7618610490847577,
+      "slice_days_employed_anom_1_auc": 0.7312587052714231,
+      "slice_ext_missing_ge_2_auc": 0.7385805703741725
+    }
+  },
+  "outputs": {
+    "oof_parquet": "output/oof_regime_experts.parquet",
+    "test_parquet": "output/test_regime_experts.parquet"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "run_name": "baseline_lgbm_v1",
+  "mlflow_run_id": "ad3f0ff573214d6bacde22a86c90edd0",
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "datasets": {
+    "train_fe": {
+      "train_fe_path": "data/processed/train_fe.parquet",
+      "train_fe_sha256": "870dfe79047499dc2da3e9b72df7e652645a3aa194dfcca68d654465808d9059",
+      "train_fe_rows": 171202,
+      "train_fe_cols": 171,
+      "train_fe_shape": "171202x171"
+    },
+    "test_fe": {
+      "test_fe_path": "data/processed/test_fe.parquet",
+      "test_fe_sha256": "f37df595b87c11ca93167286167d8145fb97b32091c7790838a0935b4c52b9fb",
+      "test_fe_rows": 61500,
+      "test_fe_cols": 170,
+      "test_fe_shape": "61500x170"
+    },
+    "train_fe_sha256": "870dfe79047499dc2da3e9b72df7e652645a3aa194dfcca68d654465808d9059",
+    "test_fe_sha256": "f37df595b87c11ca93167286167d8145fb97b32091c7790838a0935b4c52b9fb"
+  },
+  "cv_metrics": {
+    "fold_0_auc": 0.7558342739584234,
+    "fold_1_auc": 0.7603413559790209,
+    "fold_2_auc": 0.7634965923546555,
+    "fold_3_auc": 0.7541830046607997,
+    "fold_4_auc": 0.7578731683377536,
+    "fold_aucs": [
+      0.7558342739584234,
+      0.7603413559790209,
+      0.7634965923546555,
+      0.7541830046607997,
+      0.7578731683377536
+    ],
+    "mean_fold_roc_auc": 0.7583456790581307,
+    "std_fold_roc_auc": 0.0032976632409872256,
+    "oof_roc_auc": 0.7583328039821513,
+    "oof_pr_auc": 0.24125213791101094,
+    "oof_brier_score": 0.06787246813318627,
+    "tutorial_5feat_oof_auc": 0.7279857591680099,
+    "auc_lift_vs_tutorial": 0.03034704481414141,
+    "best_iterations": [
+      430,
+      459,
+      613,
+      319,
+      355
+    ],
+    "mean_best_iteration": 435.2,
+    "feature_count": 169,
+    "categorical_feature_count": 8
+  },
+  "oof_roc_auc": 0.7583328039821513,
+  "tutorial_5feat_oof_auc": 0.7279857591680099,
+  "auc_lift_vs_tutorial": 0.03034704481414141,
+  "mean_fold_roc_auc": 0.7583456790581307,
+  "std_fold_roc_auc": 0.0032976632409872256,
+  "tutorial_benchmark_5feat": {
+    "features": [
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "DAYS_BIRTH",
+      "AMT_CREDIT"
+    ],
+    "oof_roc_auc": 0.7279857591680099,
+    "mean_fold_roc_auc": 0.7280183065250441,
+    "std_fold_roc_auc": 0.0025699435948383052,
+    "fold_aucs": [
+      0.7271341266475919,
+      0.7268691585563511,
+      0.7331339233677958,
+      0.7264989207314638,
+      0.7264554033220174
+    ]
+  },
+  "top_30_features": [
+    {
+      "rank": 1,
+      "feature": "EXT_SOURCE_WEIGHTED",
+      "mean_gain": 32591.924129390718,
+      "gain_pct": 12.85120963240787,
+      "mean_split": 86.80000000000001
+    },
+    {
+      "rank": 2,
+      "feature": "EXT_SOURCE_MEAN",
+      "mean_gain": 29558.991294527055,
+      "gain_pct": 11.655304306072825,
+      "mean_split": 102.00000000000001
+    },
+    {
+      "rank": 3,
+      "feature": "ORGANIZATION_TYPE",
+      "mean_gain": 18969.024541425704,
+      "gain_pct": 7.479610897974574,
+      "mean_split": 1261.8
+    },
+    {
+      "rank": 4,
+      "feature": "CREDIT_TO_ANNUITY_RATIO",
+      "mean_gain": 6741.075856399537,
+      "gain_pct": 2.6580504616612015,
+      "mean_split": 329.4
+    },
+    {
+      "rank": 5,
+      "feature": "EXT_MEAN_div_REGION_RATING",
+      "mean_gain": 5845.22702846527,
+      "gain_pct": 2.3048113880482326,
+      "mean_split": 187.00000000000003
+    },
+    {
+      "rank": 6,
+      "feature": "CREDIT_TO_GOODS_RATIO",
+      "mean_gain": 5663.829368972778,
+      "gain_pct": 2.233285100133738,
+      "mean_split": 246.6
+    },
+    {
+      "rank": 7,
+      "feature": "EXT_SOURCE_3",
+      "mean_gain": 5316.230250263214,
+      "gain_pct": 2.096224485828106,
+      "mean_split": 309.8
+    },
+    {
+      "rank": 8,
+      "feature": "EXT_SOURCE_2_x_3",
+      "mean_gain": 5011.155072546006,
+      "gain_pct": 1.975931340602218,
+      "mean_split": 201.4
+    },
+    {
+      "rank": 9,
+      "feature": "EXT_SOURCE_MIN",
+      "mean_gain": 4911.164553833008,
+      "gain_pct": 1.9365044226905153,
+      "mean_split": 167.20000000000002
+    },
+    {
+      "rank": 10,
+      "feature": "ANNUITY_TO_GOODS_RATIO",
+      "mean_gain": 4382.131551170349,
+      "gain_pct": 1.7279032369277796,
+      "mean_split": 212.0
+    },
+    {
+      "rank": 11,
+      "feature": "OCCUPATION_TYPE",
+      "mean_gain": 4118.917848873139,
+      "gain_pct": 1.6241163462577295,
+      "mean_split": 317.8
+    },
+    {
+      "rank": 12,
+      "feature": "EXT_MEAN_x_AGE",
+      "mean_gain": 4066.633776330948,
+      "gain_pct": 1.6035003932379506,
+      "mean_split": 155.6
+    },
+    {
+      "rank": 13,
+      "feature": "EXT_SOURCE_MAX",
+      "mean_gain": 3507.1047019958496,
+      "gain_pct": 1.3828744062247103,
+      "mean_split": 167.60000000000002
+    },
+    {
+      "rank": 14,
+      "feature": "EXT_SOURCE_STD",
+      "mean_gain": 3166.2193871021273,
+      "gain_pct": 1.2484610888361216,
+      "mean_split": 254.6
+    },
+    {
+      "rank": 15,
+      "feature": "DAYS_EMPLOYED",
+      "mean_gain": 2813.9745604515074,
+      "gain_pct": 1.109568641392795,
+      "mean_split": 168.4
+    },
+    {
+      "rank": 16,
+      "feature": "AGE_AT_EMPLOYMENT_START",
+      "mean_gain": 2710.0482256889345,
+      "gain_pct": 1.068589805376261,
+      "mean_split": 217.2
+    },
+    {
+      "rank": 17,
+      "feature": "EXT_SOURCE_MEAN_TO_GRP_EDU_TYPE_MEAN_RATIO",
+      "mean_gain": 2695.2121727466583,
+      "gain_pct": 1.0627398523105334,
+      "mean_split": 39.6
+    },
+    {
+      "rank": 18,
+      "feature": "GOODS_MINUS_CREDIT",
+      "mean_gain": 2694.513908195496,
+      "gain_pct": 1.0624645220142843,
+      "mean_split": 183.39999999999998
+    },
+    {
+      "rank": 19,
+      "feature": "EMPLOYED_TO_AGE_RATIO",
+      "mean_gain": 2559.770319271088,
+      "gain_pct": 1.009334240383289,
+      "mean_split": 182.0
+    },
+    {
+      "rank": 20,
+      "feature": "AMT_GOODS_PRICE",
+      "mean_gain": 2497.9646812438964,
+      "gain_pct": 0.9849638715888953,
+      "mean_split": 156.4
+    },
+    {
+      "rank": 21,
+      "feature": "EMPLOYED_YEARS",
+      "mean_gain": 2462.005300331116,
+      "gain_pct": 0.9707848516412814,
+      "mean_split": 134.20000000000002
+    },
+    {
+      "rank": 22,
+      "feature": "DAYS_BIRTH",
+      "mean_gain": 2288.13583817482,
+      "gain_pct": 0.9022269813549548,
+      "mean_split": 183.0
+    },
+    {
+      "rank": 23,
+      "feature": "CREDIT_TO_ANNUITY_RATIO_TO_GRP_EDU_TYPE_MEAN_RATIO",
+      "mean_gain": 2245.2052726745605,
+      "gain_pct": 0.8852991775624769,
+      "mean_split": 126.4
+    },
+    {
+      "rank": 24,
+      "feature": "ID_PUBLISH_TO_AGE_RATIO",
+      "mean_gain": 2227.824264383316,
+      "gain_pct": 0.8784457318964085,
+      "mean_split": 205.6
+    },
+    {
+      "rank": 25,
+      "feature": "CAR_TO_AGE_RATIO",
+      "mean_gain": 2199.471810483932,
+      "gain_pct": 0.8672661732055,
+      "mean_split": 159.20000000000002
+    },
+    {
+      "rank": 26,
+      "feature": "CAR_TO_EMPLOYED_RATIO",
+      "mean_gain": 2128.4557782173156,
+      "gain_pct": 0.8392640855012907,
+      "mean_split": 156.4
+    },
+    {
+      "rank": 27,
+      "feature": "EXT_SOURCE_2",
+      "mean_gain": 2117.276599407196,
+      "gain_pct": 0.8348560619112547,
+      "mean_split": 193.6
+    },
+    {
+      "rank": 28,
+      "feature": "GRP_GEN_EDU_CREDIT_TO_ANNUITY_RATIO_MEAN",
+      "mean_gain": 2051.129661369324,
+      "gain_pct": 0.808773890024385,
+      "mean_split": 62.4
+    },
+    {
+      "rank": 29,
+      "feature": "EXT_SOURCE_1",
+      "mean_gain": 2031.681263923645,
+      "gain_pct": 0.8011052592434419,
+      "mean_split": 168.0
+    },
+    {
+      "rank": 30,
+      "feature": "DAYS_ID_PUBLISH",
+      "mean_gain": 1990.526740694046,
+      "gain_pct": 0.7848777605770334,
+      "mean_split": 168.0
+    }
+  ],
+  "slice_diagnostics": {
+    "EXT_SOURCE_MISSING_COUNT": [
+      {
+        "slice_col": "EXT_SOURCE_MISSING_COUNT",
+        "slice_value": "1",
+        "count": 96310,
+        "positive_rate": 0.08038625272557366,
+        "roc_auc": 0.7634121405411226
+      },
+      {
+        "slice_col": "EXT_SOURCE_MISSING_COUNT",
+        "slice_value": "2",
+        "count": 38611,
+        "positive_rate": 0.09059594416099039,
+        "roc_auc": 0.7344524059437474
+      },
+      {
+        "slice_col": "EXT_SOURCE_MISSING_COUNT",
+        "slice_value": "0",
+        "count": 36164,
+        "positive_rate": 0.07106514766065701,
+        "roc_auc": 0.7676430894065992
+      },
+      {
+        "slice_col": "EXT_SOURCE_MISSING_COUNT",
+        "slice_value": "3",
+        "count": 117,
+        "positive_rate": 0.09401709401709402,
+        "roc_auc": 0.5274442538593482
+      }
+    ],
+    "DAYS_EMPLOYED_ANOM": [
+      {
+        "slice_col": "DAYS_EMPLOYED_ANOM",
+        "slice_value": "0",
+        "count": 140304,
+        "positive_rate": 0.08656203672026457,
+        "roc_auc": 0.7582669847081132
+      },
+      {
+        "slice_col": "DAYS_EMPLOYED_ANOM",
+        "slice_value": "1",
+        "count": 30898,
+        "positive_rate": 0.05424299307398537,
+        "roc_auc": 0.7304546595733525
+      }
+    ],
+    "NAME_INCOME_TYPE": [
+      {
+        "slice_col": "NAME_INCOME_TYPE",
+        "slice_value": "Working",
+        "count": 88268,
+        "positive_rate": 0.09548194136040242,
+        "roc_auc": 0.7567138518850706
+      },
+      {
+        "slice_col": "NAME_INCOME_TYPE",
+        "slice_value": "Commercial associate",
+        "count": 40007,
+        "positive_rate": 0.07521183792836254,
+        "roc_auc": 0.7491417489427675
+      },
+      {
+        "slice_col": "NAME_INCOME_TYPE",
+        "slice_value": "Pensioner",
+        "count": 30895,
+        "positive_rate": 0.054183524842207474,
+        "roc_auc": 0.7301689342499587
+      },
+      {
+        "slice_col": "NAME_INCOME_TYPE",
+        "slice_value": "State servant",
+        "count": 12007,
+        "positive_rate": 0.05888231864745565,
+        "roc_auc": 0.7678778585823184
+      }
+    ],
+    "NAME_EDUCATION_TYPE": [
+      {
+        "slice_col": "NAME_EDUCATION_TYPE",
+        "slice_value": "Secondary / secondary special",
+        "count": 121612,
+        "positive_rate": 0.08921816925961254,
+        "roc_auc": 0.7517447673123516
+      },
+      {
+        "slice_col": "NAME_EDUCATION_TYPE",
+        "slice_value": "Higher education",
+        "count": 41645,
+        "positive_rate": 0.053691919798295115,
+        "roc_auc": 0.7594512477308404
+      },
+      {
+        "slice_col": "NAME_EDUCATION_TYPE",
+        "slice_value": "Incomplete higher",
+        "count": 5711,
+        "positive_rate": 0.08720014008054632,
+        "roc_auc": 0.7351835887574852
+      },
+      {
+        "slice_col": "NAME_EDUCATION_TYPE",
+        "slice_value": "Lower secondary",
+        "count": 2133,
+        "positive_rate": 0.11064228785747773,
+        "roc_auc": 0.753763748291236
+      },
+      {
+        "slice_col": "NAME_EDUCATION_TYPE",
+        "slice_value": "Academic degree",
+        "count": 101,
+        "positive_rate": 0.009900990099009901,
+        "roc_auc": 0.86
+      }
+    ]
+  },
+  "submission_validation": {
+    "rows": 61500,
+    "cols": 2,
+    "null_count": 0,
+    "nan_count": 0,
+    "min_prob": 0.003954946825054848,
+    "max_prob": 0.7250191420373334,
+    "mean_prob": 0.08831742434396035,
+    "std_prob": 0.08761401918582602
+  },
+  "logged_plots": [
+    "01_roc_and_pr_curves_oof.png",
+    "02_feature_importance_top30_gain.png",
+    "03_oof_vs_test_prediction_distributions.png",
+    "04_calibration_and_slice_auc.png"
+  ]
+}

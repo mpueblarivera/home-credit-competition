@@ -1,0 +1,68 @@
+{
+  "model_family": "mlp",
+  "run_name": "mlp_oof_v3",
+  "seed": 42,
+  "n_features": 172,
+  "pipeline_config": {
+    "imputer": {
+      "strategy": "median"
+    },
+    "scaler": {
+      "type": "QuantileTransformer",
+      "n_quantiles": 1000,
+      "output_distribution": "normal",
+      "random_state": 42
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "activation": "relu",
+      "alpha": 0.001,
+      "batch_size": 512,
+      "learning_rate_init": 0.001,
+      "max_iter": 50,
+      "early_stopping": true,
+      "validation_fraction": 0.1,
+      "n_iter_no_change": 6
+    }
+  },
+  "mlp_oof_roc_auc": 0.7428021710637925,
+  "fold_roc_aucs": [
+    0.7400206118385569,
+    0.7419617277218247,
+    0.7482823381938579,
+    0.7421893031678835,
+    0.7451885101533264
+  ],
+  "fold_std": 0.002895103250749974,
+  "n_iters": [
+    9,
+    12,
+    9,
+    8,
+    9
+  ],
+  "elapsed_seconds": 224.3839899279992,
+  "datasets": {
+    "train_fe_v3": {
+      "train_fe_v3_path": "data/processed/train_fe_v3.parquet",
+      "train_fe_v3_sha256": "a5b4311e2390f0549a6b3f509a6ca6b490ee3a1dd872854801cd17c71b7d907c",
+      "train_fe_v3_rows": 171202,
+      "train_fe_v3_cols": 182,
+      "train_fe_v3_shape": "171202x182"
+    },
+    "test_fe_v3": {
+      "test_fe_v3_path": "data/processed/test_fe_v3.parquet",
+      "test_fe_v3_sha256": "721a89ed8496b9d61d9cb7e701bcea9df3c84c9d45b25e908ae768a1efb6329a",
+      "test_fe_v3_rows": 61500,
+      "test_fe_v3_cols": 181,
+      "test_fe_v3_shape": "61500x181"
+    }
+  },
+  "outputs": {
+    "oof_parquet": "output/oof_mlp.parquet",
+    "test_parquet": "output/test_mlp.parquet"
+  }
+}

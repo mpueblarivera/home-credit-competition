@@ -11,7 +11,7 @@ Plan de consolidación rápida sobre la rama `exp/retrain-v3-gbdt` (desde `main`
 - [x] **1.1**: Implementación de `src/models/retrain_v3_best.py` + Re-entrenamiento `LightGBM` sobre `train_fe_v3.parquet`
 - [x] **2.1**: Re-entrenamiento Secuencial `XGBoost` sobre `train_fe_v3.parquet`
 - [x] **3.1**: Re-entrenamiento Secuencial `CatBoost` sobre `train_fe_v3.parquet`
-- [/] **4.1**: Actualización de Meta-Stacking OOF (`3-GBDT v3 + 3 Expertos`) y `submission.csv` Final
+- [x] **4.1**: Actualización de Meta-Stacking OOF (`3-GBDT v3 + 3 Expertos`) y `submission.csv` Final
 
 ---
 
@@ -123,7 +123,7 @@ Plan de consolidación rápida sobre la rama `exp/retrain-v3-gbdt` (desde `main`
             "test -z \"$(find . -maxdepth 2 -name '*.png')\""
           ],
           "execution_prompt": "Contexto Operativo: Fase 4 (Final Meta-Stacking with v3 GBDTs) - Tarea 4.1 del plan ML-04-retrain-v3-ensemble.\n\nLímite estricto de archivos (`target_files`): Solo puedes modificar `src/ensemble_v3.py`, `reports/ensemble_v3_metrics.json`, `reports/ensemble_v3_summary.md` y `tests/test_ensemble_v3.py` (además de actualizar `output/submission.csv` si `final_oof_roc_auc > 0.763894`). PROHIBIDO ejecutar `git commit`.\n\nREGLA DE STACK OBLIGATORIA: Usa **Polars** (`import polars as pl`) y **NumPy** / `scipy` / `sklearn`. NO importes ni uses `pandas`.\n\nRequerimientos:\n1. En `src/ensemble_v3.py`: Añade el flag `--use-v3-gbdt` (si se pasa, carga `output/oof_lgbm_v3.parquet`, `output/oof_catboost_v3.parquet`, `output/oof_xgb_v3.parquet` y sus respectivos `test_*_v3.parquet`; si no, mantiene el comportamiento actual con `*_optuna.parquet`), y compara contra el benchmark `0.763894` (además de `0.762740` de `ML-02`).\n2. Ejecuta `.venv/bin/python -m src.ensemble_v3 --run-name ensemble_v3_final --use-v3-gbdt`, evaluando Weighted Rank Avg, Conditional Regime Blending y Logit Stacking de los `3 GBDTs v3 + 3 Expertos`.\n3. Si `final_oof_roc_auc > 0.763894`, actualiza `output/submission.csv` validado contra `data/raw/sample_submission.parquet`.\n4. Ejecuta todos los tests (`.venv/bin/python -m pytest tests/ -q`) y `ruff check src/ tests/`.\n\nReporta: (1) archivos modificados/generados, (2) resultado de `acceptance_criteria`, (3) `final_oof_roc_auc` vs `0.763894` y pesos del stacker.",
-          "status": "in_progress"
+          "status": "completed"
         }
       ]
     }

@@ -38,6 +38,7 @@ from src.validation import CVConfig, get_cv_splits
 matplotlib.use("Agg")
 
 ML02_BENCHMARK_OOF_ROC_AUC = 0.762740
+ML03_BENCHMARK_OOF_ROC_AUC = 0.763894
 MLP_PROMOTION_MARGIN = 0.00005
 
 MODEL_SPECS: list[tuple[str, str, str, str]] = [
@@ -61,22 +62,36 @@ MODEL_SPECS: list[tuple[str, str, str, str]] = [
 ]
 
 
+def get_model_specs(use_v3_gbdt: bool = False) -> list[tuple[str, str, str, str]]:
+    """Return model OOF/test file specs, optionally using v3 GBDT predictions."""
+    if not use_v3_gbdt:
+        return list(MODEL_SPECS)
+    gbdt_v3 = [
+        ("lgbm", "oof_lgbm_v3.parquet", "test_lgbm_v3.parquet", "pred_lgbm"),
+        ("catboost", "oof_catboost_v3.parquet", "test_catboost_v3.parquet", "pred_catboost"),
+        ("xgb", "oof_xgb_v3.parquet", "test_xgb_v3.parquet", "pred_xgb"),
+    ]
+    return gbdt_v3 + list(MODEL_SPECS[3:])
+
+
 def load_and_align_v3_predictions(
     output_dir: str | Path = "output",
+    use_v3_gbdt: bool = False,
 ) -> dict[str, Any]:
     """Load OOF and test predictions for all 7 models in Polars and validate SK_ID_CURR."""
     out_path = Path(output_dir)
+    specs = get_model_specs(use_v3_gbdt=use_v3_gbdt)
     oof_cache: dict[str, pl.DataFrame] = {}
     test_cache: dict[str, pl.DataFrame] = {}
 
-    for _, oof_file, test_file, _ in MODEL_SPECS:
+    for _, oof_file, test_file, _ in specs:
         if oof_file not in oof_cache:
             oof_cache[oof_file] = pl.read_parquet(out_path / oof_file)
         if test_file not in test_cache:
             test_cache[test_file] = pl.read_parquet(out_path / test_file)
 
-    ref_oof = oof_cache["oof_lgbm_optuna.parquet"]
-    ref_test = test_cache["test_lgbm_optuna.parquet"]
+    ref_oof = oof_cache[specs[0][1]]
+    ref_test = test_cache[specs[0][2]]
     ref_oof_ids = ref_oof["SK_ID_CURR"].to_numpy()
     ref_target = ref_oof["TARGET"].to_numpy().astype(np.int32)
     ref_test_ids = ref_test["SK_ID_CURR"].to_numpy()
@@ -85,7 +100,7 @@ def load_and_align_v3_predictions(
     test_cols: list[np.ndarray] = []
     model_names: list[str] = []
 
-    for name, oof_file, test_file, pred_col in MODEL_SPECS:
+    for name, oof_file, test_file, pred_col in specs:
         oof_df = oof_cache[oof_file]
         test_df = test_cache[test_file]
 
@@ -493,23 +508,27 @@ def render_v3_summary_markdown(payload: dict[str, Any]) -> str:
     m2 = payload["progressive_comparison"]["M2_plus_mlp_isolated"]
     decision = payload["champion_decision"]
 
+    gbdt_tag = "v3" if payload.get("use_v3_gbdt") else "Optuna v2"
     lines = [
-        "# Ensemble v3 Summary: Expert Meta-Stacking & Isolated MLP Gate (ML-03 Phase 5)",
+        "# Ensemble v3 Summary: Expert Meta-Stacking & Isolated MLP Gate",
         "",
         f"- **Run Name**: `{payload['run_name']}`",
+        f"- **Use v3 GBDTs**: `{payload.get('use_v3_gbdt', False)}`",
         f"- **Champion**: `{decision['champion_label']}` (`{decision['champion_stage']}`)",
         f"- **Final OOF ROC-AUC**: `{payload['final_oof_roc_auc']:.6f}`",
         f"- **ML-02 Benchmark (`M0`)**: `{m0['oof_auc']:.6f}` (ref: `{ML02_BENCHMARK_OOF_ROC_AUC:.6f}`)",
         f"- **Lift vs ML-02 Benchmark**: `{payload['lift_vs_ml02_benchmark']:+.6f}`",
+        f"- **ML-03 Benchmark**: `{ML03_BENCHMARK_OOF_ROC_AUC:.6f}`",
+        f"- **Lift vs ML-03 Benchmark**: `{payload.get('lift_vs_ml03_benchmark', payload['final_oof_roc_auc'] - ML03_BENCHMARK_OOF_ROC_AUC):+.6f}`",
         f"- **Submission Updated (`output/submission.csv`)**: `{payload['submission_updated']}`",
         "",
         "## 1. Individual Model & Expert OOF ROC-AUC",
         "",
         "| Model / Expert | OOF ROC-AUC |",
         "| :--- | ---: |",
-        f"| LightGBM (Optuna v2) | {ind['lgbm']:.6f} |",
-        f"| CatBoost (Optuna v2) | {ind['catboost']:.6f} |",
-        f"| XGBoost (Optuna v2) | {ind['xgb']:.6f} |",
+        f"| LightGBM ({gbdt_tag}) | {ind['lgbm']:.6f} |",
+        f"| CatBoost ({gbdt_tag}) | {ind['catboost']:.6f} |",
+        f"| XGBoost ({gbdt_tag}) | {ind['xgb']:.6f} |",
         f"| No-EXT Expert (v3) | {ind['no_ext']:.6f} |",
         f"| Regime Expert: Employed Anom (v3) | {ind['regime_employed']:.6f} |",
         f"| Regime Expert: Bureau Missing (v3) | {ind['regime_bureau']:.6f} |",
@@ -562,6 +581,7 @@ def run_ensemble_v3_pipeline(
     run_name: str = "ensemble_v3",
     n_splits: int = 5,
     seed: int = 42,
+    use_v3_gbdt: bool = False,
 ) -> dict[str, Any]:
     """Run Phase 5 v3 progressive meta-stacking, MLP gate, and MLflow logging."""
     train_v3_path = Path("data/processed/train_fe_v3.parquet")
@@ -570,7 +590,7 @@ def run_ensemble_v3_pipeline(
     metrics_json_path = Path("reports/ensemble_v3_metrics.json")
     summary_md_path = Path("reports/ensemble_v3_summary.md")
 
-    pred_data = load_and_align_v3_predictions("output")
+    pred_data = load_and_align_v3_predictions("output", use_v3_gbdt=use_v3_gbdt)
     train_meta_cols = ["SK_ID_CURR", "TARGET", "DAYS_EMPLOYED", "EXT_SOURCE_MISSING_COUNT"]
     test_meta_cols = ["SK_ID_CURR", "DAYS_EMPLOYED", "EXT_SOURCE_MISSING_COUNT"]
 
@@ -661,7 +681,8 @@ def run_ensemble_v3_pipeline(
             "MLP discarded as non-official experiment."
         )
 
-    submission_updated = final_oof_roc_auc > ML02_BENCHMARK_OOF_ROC_AUC
+    target_benchmark = ML03_BENCHMARK_OOF_ROC_AUC if use_v3_gbdt else ML02_BENCHMARK_OOF_ROC_AUC
+    submission_updated = final_oof_roc_auc > target_benchmark
     if submission_updated:
         pl.DataFrame(
             {
@@ -694,9 +715,12 @@ def run_ensemble_v3_pipeline(
 
     payload: dict[str, Any] = {
         "run_name": run_name,
+        "use_v3_gbdt": use_v3_gbdt,
         "seed": seed,
         "n_splits": n_splits,
         "ml02_benchmark_oof_roc_auc": ML02_BENCHMARK_OOF_ROC_AUC,
+        "ml03_benchmark_oof_roc_auc": ML03_BENCHMARK_OOF_ROC_AUC,
+        "target_benchmark_oof_roc_auc": target_benchmark,
         "individual_oof_aucs": individual_oof_aucs,
         "spearman_correlation_matrix": corr_matrix,
         "progressive_comparison": {
@@ -729,11 +753,13 @@ def run_ensemble_v3_pipeline(
         },
         "final_oof_roc_auc": final_oof_roc_auc,
         "lift_vs_ml02_benchmark": float(final_oof_roc_auc - ML02_BENCHMARK_OOF_ROC_AUC),
+        "lift_vs_ml03_benchmark": float(final_oof_roc_auc - ML03_BENCHMARK_OOF_ROC_AUC),
         "submission_updated": submission_updated,
         "submission_validation": submission_val,
     }
 
-    with init_mlflow_run(run_name=run_name, tags={"phase": "5_ensemble_v3", "pipeline": "ml03"}):
+    pipeline_tag = "ml04" if use_v3_gbdt else "ml03"
+    with init_mlflow_run(run_name=run_name, tags={"phase": "5_ensemble_v3", "pipeline": pipeline_tag}):
         log_dataset_version(train_df, train_v3_path, "train_fe_v3_meta")
         log_dataset_version(test_df, test_v3_path, "test_fe_v3_meta")
 
@@ -741,6 +767,7 @@ def run_ensemble_v3_pipeline(
             {
                 "seed": seed,
                 "n_splits": n_splits,
+                "use_v3_gbdt": use_v3_gbdt,
                 "m1_best_strategy": m1_res["best_strategy"],
                 "mlp_promoted": mlp_promoted,
                 "champion_stage": champion_stage,
@@ -768,6 +795,7 @@ def run_ensemble_v3_pipeline(
                 "mlp_stack_oof_auc": mlp_stack_oof_auc,
                 "final_oof_roc_auc": final_oof_roc_auc,
                 "lift_vs_ml02_benchmark": float(final_oof_roc_auc - ML02_BENCHMARK_OOF_ROC_AUC),
+                "lift_vs_ml03_benchmark": float(final_oof_roc_auc - ML03_BENCHMARK_OOF_ROC_AUC),
             }
         )
         for st_name, sl_dict in slice_comparison.items():
@@ -775,10 +803,11 @@ def run_ensemble_v3_pipeline(
                 metrics_to_log[f"slice_{st_name}_{sl_name}_auc"] = sl_val
         mlflow.log_metrics(metrics_to_log)
 
+        gbdt_suffix = "v3" if use_v3_gbdt else "optuna"
         stage_aucs = {
-            "lgbm_optuna": individual_oof_aucs["lgbm"],
-            "catboost_optuna": individual_oof_aucs["catboost"],
-            "xgb_optuna": individual_oof_aucs["xgb"],
+            f"lgbm_{gbdt_suffix}": individual_oof_aucs["lgbm"],
+            f"catboost_{gbdt_suffix}": individual_oof_aucs["catboost"],
+            f"xgb_{gbdt_suffix}": individual_oof_aucs["xgb"],
             "regime_employed": individual_oof_aucs["regime_employed"],
             "regime_bureau": individual_oof_aucs["regime_bureau"],
             "mlp_isolated": individual_oof_aucs["mlp"],
@@ -839,6 +868,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=42,
         help="Random seed (default: 42).",
     )
+    parser.add_argument(
+        "--use-v3-gbdt",
+        action="store_true",
+        help="Use v3 GBDT predictions (*_v3.parquet) instead of Optuna v2 (*_optuna.parquet).",
+    )
     return parser.parse_args(argv)
 
 
@@ -849,11 +883,13 @@ def main(argv: list[str] | None = None) -> None:
         run_name=args.run_name,
         n_splits=args.n_splits,
         seed=args.seed,
+        use_v3_gbdt=args.use_v3_gbdt,
     )
     print(
         f"Ensemble v3 completed: champion={payload['champion_decision']['champion_label']} | "
         f"final_oof_roc_auc={payload['final_oof_roc_auc']:.6f} | "
         f"lift_vs_ml02={payload['lift_vs_ml02_benchmark']:+.6f} | "
+        f"lift_vs_ml03={payload['lift_vs_ml03_benchmark']:+.6f} | "
         f"submission_updated={payload['submission_updated']}"
     )
 

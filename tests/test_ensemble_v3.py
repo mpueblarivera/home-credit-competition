@@ -9,11 +9,14 @@ import numpy as np
 
 from src.ensemble_v3 import (
     ML02_BENCHMARK_OOF_ROC_AUC,
+    ML03_BENCHMARK_OOF_ROC_AUC,
     MLP_PROMOTION_MARGIN,
     compute_regime_slice_aucs,
     compute_spearman_correlation_matrix,
     evaluate_m1_ensembles,
     evaluate_m2_with_mlp,
+    get_model_specs,
+    parse_args,
 )
 from src.train_baseline import validate_submission_against_sample
 from src.validation import CVConfig, get_cv_splits
@@ -76,8 +79,35 @@ def test_ensemble_v3_metrics_comparison_and_gate() -> None:
         assert payload["champion_decision"]["champion_stage"] == "M1"
         assert payload["final_oof_roc_auc"] == m1["base_experts_oof_auc"]
 
-    expected_updated = payload["final_oof_roc_auc"] > ML02_BENCHMARK_OOF_ROC_AUC
+    expected_benchmark = (
+        ML03_BENCHMARK_OOF_ROC_AUC if payload.get("use_v3_gbdt") else ML02_BENCHMARK_OOF_ROC_AUC
+    )
+    expected_updated = payload["final_oof_roc_auc"] > expected_benchmark
     assert payload["submission_updated"] is expected_updated
+
+
+def test_get_model_specs_and_cli_flag() -> None:
+    """Verify --use-v3-gbdt flag switches GBDT OOF/test specs from optuna to v3."""
+    optuna_specs = get_model_specs(use_v3_gbdt=False)
+    v3_specs = get_model_specs(use_v3_gbdt=True)
+
+    assert optuna_specs[0][1] == "oof_lgbm_optuna.parquet"
+    assert optuna_specs[1][1] == "oof_catboost_optuna.parquet"
+    assert optuna_specs[2][1] == "oof_xgb_optuna.parquet"
+
+    assert v3_specs[0][1] == "oof_lgbm_v3.parquet"
+    assert v3_specs[0][2] == "test_lgbm_v3.parquet"
+    assert v3_specs[1][1] == "oof_catboost_v3.parquet"
+    assert v3_specs[1][2] == "test_catboost_v3.parquet"
+    assert v3_specs[2][1] == "oof_xgb_v3.parquet"
+    assert v3_specs[2][2] == "test_xgb_v3.parquet"
+    assert v3_specs[3:] == optuna_specs[3:]
+
+    default_args = parse_args([])
+    assert default_args.use_v3_gbdt is False
+    v3_args = parse_args(["--run-name", "ensemble_v3_final", "--use-v3-gbdt"])
+    assert v3_args.use_v3_gbdt is True
+    assert v3_args.run_name == "ensemble_v3_final"
 
 
 def test_ensemble_v3_summary_and_no_loose_pngs() -> None:

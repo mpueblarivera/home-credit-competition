@@ -21,7 +21,7 @@ Plan de mejoras quirúrgicas (alto impacto de dominio, bajo costo de cómputo y 
 
 ## Checklist de Seguimiento
 - [x] **1.1**: Rama `exp/domain-experts-signals` + Prueba Atómica Finanzas de Crédito & Perfiles Recurrentes (`v3`)
-- [ ] **2.1**: Modelo Experto OOF "Ciego a Burós" (`P_NO_EXT_SOURCE`)
+- [x] **2.1**: Modelo Experto OOF "Ciego a Burós" (`P_NO_EXT_SOURCE`)
 - [ ] **3.1**: Modelos Especializados por Régimen (`DAYS_EMPLOYED_ANOM` y `EXT_SOURCE_MISSING_COUNT >= 2`)
 - [ ] **4.1**: Experimento Aislado `MLPClassifier` Tabular OOF (`scikit-learn`)
 - [ ] **5.1**: Meta-Stacking OOF Oficial (3 GBDTs + Expertos), Evaluación Aislada MLP y `submission.csv` Final
@@ -86,7 +86,7 @@ Plan de mejoras quirúrgicas (alto impacto de dominio, bajo costo de cómputo y 
             "test -s reports/models/no_ext_expert.json"
           ],
           "execution_prompt": "Contexto Operativo: Fase 2 (No-EXT_SOURCE Orthogonal Expert) - Tarea 2.1 del plan ML-03-domain-experts-signals.\n\nLímite estricto de archivos (`target_files`): Solo puedes crear o modificar `src/models/train_no_ext_expert.py`, `reports/models/no_ext_expert.json` y `tests/test_no_ext_expert.py` (además de generar `output/oof_no_ext_expert.parquet` y `output/test_no_ext_expert.parquet`). PROHIBIDO modificar otros archivos y PROHIBIDO ejecutar `git commit`.\n\nREGLA DE STACK OBLIGATORIA: Usa **Polars** (`import polars as pl`) y **NumPy**. NO importes ni uses `pandas`.\n\nRequerimientos de implementación en `src/models/train_no_ext_expert.py`:\n1. Carga `data/processed/train_fe_v3.parquet` y `data/processed/test_fe_v3.parquet`.\n2. Filtra `feature_cols` excluyendo `SK_ID_CURR`, `TARGET` y **toda columna que contenga `'EXT_SOURCE'` o `'EXT_MEAN'`** (verificando explícitamente con `assert` que 0 columnas de buró externo entran al entrenamiento).\n3. Entrena un `LGBMClassifier` en los mismos 5 folds (`get_cv_splits` con `seed=42`, `encode_polars_for_lgbm`) con hiperparámetros regulares (`n_estimators=3000, learning_rate=0.03, num_leaves=31, colsample_bytree=0.75, subsample=0.8, subsample_freq=1, reg_alpha=1.5, reg_lambda=3.0, min_child_samples=60, n_jobs=4, verbose=-1`, `early_stopping(100)`).\n4. Dentro de `init_mlflow_run`: registra SHA-256 de `train_fe_v3.parquet`, `no_ext_oof_roc_auc`, `slice_auc_missing_ge_2`, top 15 features sin buró, y guarda `output/oof_no_ext_expert.parquet` (`SK_ID_CURR, TARGET, pred_no_ext`) y `output/test_no_ext_expert.parquet` (`SK_ID_CURR, pred_no_ext`) + `reports/models/no_ext_expert.json`.\n5. En `tests/test_no_ext_expert.py`: Verifica que ninguna columna `EXT_SOURCE`/`EXT_MEAN` sea seleccionada y que los parquets OOF/Test cumplen dimensiones y ausencia de nulos.\n\nCriterios de aceptación obligatorios:\n- `.venv/bin/python -m src.models.train_no_ext_expert --run-name no_ext_expert_v3`\n- `.venv/bin/python -m pytest tests/test_no_ext_expert.py -q`\n- `.venv/bin/ruff check src/models/train_no_ext_expert.py tests/test_no_ext_expert.py`\n- `test -s output/oof_no_ext_expert.parquet`\n- `test -s output/test_no_ext_expert.parquet`\n- `test -s reports/models/no_ext_expert.json`\n\nFormato de reporte final:\n1. Archivos modificados o generados.\n2. Resultado exacto de `acceptance_criteria`.\n3. Insights clave (`no_ext_oof_roc_auc`, `slice_auc_missing_ge_2`, top 10 features sin buró).",
-          "status": "pending"
+          "status": "completed"
         }
       ]
     },

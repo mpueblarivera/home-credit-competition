@@ -1,0 +1,188 @@
+{
+  "experiment_id": "A1_org_aggs",
+  "run_name": "exp_a1_org_aggs",
+  "baseline_benchmark": {
+    "oof_roc_auc": 0.7583328039821513,
+    "std_fold_roc_auc": 0.0032976632409872256,
+    "source": "reports/baseline_metrics.json"
+  },
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "oof_roc_auc": 0.758195055672065,
+  "mean_fold_roc_auc": 0.7582426942859051,
+  "std_fold_roc_auc": 0.00313447933572233,
+  "fold_roc_aucs": [
+    0.7547532121747222,
+    0.7602521120601202,
+    0.7631476829611664,
+    0.7553082273972921,
+    0.757752236836225
+  ],
+  "delta_oof_auc": -0.00013774831008628308,
+  "delta_std": -0.0001631839052648955,
+  "promoted": false,
+  "verdict": "REJECTED",
+  "added_features": [
+    "EXT_SOURCE_MEAN_DIFF_ORG",
+    "EXT_SOURCE_MEAN_ZSCORE_ORG",
+    "EXT_SOURCE_2_DIFF_ORG",
+    "EXT_SOURCE_2_ZSCORE_ORG",
+    "CREDIT_TO_ANNUITY_RATIO_DIFF_ORG",
+    "CREDIT_TO_ANNUITY_RATIO_ZSCORE_ORG",
+    "AMT_INCOME_TOTAL_DIFF_ORG",
+    "AMT_INCOME_TOTAL_ZSCORE_ORG",
+    "EXT_SOURCE_MEAN_DIFF_CONT_INC",
+    "EXT_SOURCE_MEAN_ZSCORE_CONT_INC",
+    "EXT_SOURCE_2_DIFF_CONT_INC",
+    "EXT_SOURCE_2_ZSCORE_CONT_INC",
+    "CREDIT_TO_ANNUITY_RATIO_DIFF_CONT_INC",
+    "CREDIT_TO_ANNUITY_RATIO_ZSCORE_CONT_INC",
+    "AMT_INCOME_TOTAL_DIFF_CONT_INC",
+    "AMT_INCOME_TOTAL_ZSCORE_CONT_INC",
+    "FREQ_CONT_INC",
+    "FREQ_GEN_EDU"
+  ],
+  "added_feature_count": 18,
+  "added_features_gain_share": 6.268293835732135,
+  "added_features_gain_ranking": [
+    {
+      "feature": "CREDIT_TO_ANNUITY_RATIO_ZSCORE_CONT_INC",
+      "mean_gain": 3680.5127033233643,
+      "gain_pct": 1.331542537536064,
+      "overall_rank": 13,
+      "added_rank": 1
+    },
+    {
+      "feature": "CREDIT_TO_ANNUITY_RATIO_DIFF_CONT_INC",
+      "mean_gain": 1719.8060906887054,
+      "gain_pct": 0.6221945556655294,
+      "overall_rank": 41,
+      "added_rank": 2
+    },
+    {
+      "feature": "EXT_SOURCE_MEAN_DIFF_ORG",
+      "mean_gain": 1111.837714767456,
+      "gain_pct": 0.4022426578538794,
+      "overall_rank": 57,
+      "added_rank": 3
+    },
+    {
+      "feature": "EXT_SOURCE_2_DIFF_ORG",
+      "mean_gain": 1109.7080560684205,
+      "gain_pct": 0.4014721860808466,
+      "overall_rank": 58,
+      "added_rank": 4
+    },
+    {
+      "feature": "EXT_SOURCE_2_ZSCORE_CONT_INC",
+      "mean_gain": 1018.5616965770721,
+      "gain_pct": 0.3684970914168081,
+      "overall_rank": 60,
+      "added_rank": 5
+    },
+    {
+      "feature": "CREDIT_TO_ANNUITY_RATIO_DIFF_ORG",
+      "mean_gain": 948.794837474823,
+      "gain_pct": 0.3432567110423437,
+      "overall_rank": 69,
+      "added_rank": 6
+    },
+    {
+      "feature": "EXT_SOURCE_2_DIFF_CONT_INC",
+      "mean_gain": 940.5195530891419,
+      "gain_pct": 0.34026286370151193,
+      "overall_rank": 71,
+      "added_rank": 7
+    },
+    {
+      "feature": "EXT_SOURCE_MEAN_ZSCORE_ORG",
+      "mean_gain": 936.7772687911988,
+      "gain_pct": 0.33890897332483555,
+      "overall_rank": 72,
+      "added_rank": 8
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL_DIFF_ORG",
+      "mean_gain": 899.1712479591368,
+      "gain_pct": 0.3253037991434931,
+      "overall_rank": 75,
+      "added_rank": 9
+    },
+    {
+      "feature": "CREDIT_TO_ANNUITY_RATIO_ZSCORE_ORG",
+      "mean_gain": 850.801446723938,
+      "gain_pct": 0.30780448503470736,
+      "overall_rank": 78,
+      "added_rank": 10
+    },
+    {
+      "feature": "EXT_SOURCE_2_ZSCORE_ORG",
+      "mean_gain": 849.9380883693697,
+      "gain_pct": 0.30749213768885886,
+      "overall_rank": 79,
+      "added_rank": 11
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL_ZSCORE_ORG",
+      "mean_gain": 807.5131179332734,
+      "gain_pct": 0.29214355521056357,
+      "overall_rank": 81,
+      "added_rank": 12
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL_ZSCORE_CONT_INC",
+      "mean_gain": 593.066985321045,
+      "gain_pct": 0.21456084578927928,
+      "overall_rank": 102,
+      "added_rank": 13
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL_DIFF_CONT_INC",
+      "mean_gain": 580.5606482982636,
+      "gain_pct": 0.21003628057868817,
+      "overall_rank": 104,
+      "added_rank": 14
+    },
+    {
+      "feature": "FREQ_CONT_INC",
+      "mean_gain": 533.9688101768494,
+      "gain_pct": 0.19318020117848983,
+      "overall_rank": 111,
+      "added_rank": 15
+    },
+    {
+      "feature": "EXT_SOURCE_MEAN_DIFF_CONT_INC",
+      "mean_gain": 329.2159873008728,
+      "gain_pct": 0.11910435487213987,
+      "overall_rank": 123,
+      "added_rank": 16
+    },
+    {
+      "feature": "EXT_SOURCE_MEAN_ZSCORE_CONT_INC",
+      "mean_gain": 319.8868918418884,
+      "gain_pct": 0.11572925785667365,
+      "overall_rank": 124,
+      "added_rank": 17
+    },
+    {
+      "feature": "FREQ_GEN_EDU",
+      "mean_gain": 95.53090028762816,
+      "gain_pct": 0.03456134175742232,
+      "overall_rank": 152,
+      "added_rank": 18
+    }
+  ],
+  "feature_count": 187,
+  "categorical_feature_count": 8,
+  "best_iterations": [
+    551,
+    389,
+    700,
+    544,
+    446
+  ],
+  "mlflow_run_id": "3461ea6178c64a589409666ebce40032"
+}

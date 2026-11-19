@@ -1,0 +1,110 @@
+{
+  "run_name": "ensemble_v2",
+  "seed": 42,
+  "n_splits": 5,
+  "baseline_oof_roc_auc": 0.758333,
+  "individual_oof_aucs": {
+    "lgbm": 0.7606724610403082,
+    "catboost": 0.7613392433148732,
+    "xgb": 0.7618610490847577,
+    "linear": 0.7520296789959677
+  },
+  "spearman_correlation_matrix": {
+    "lgbm": {
+      "lgbm": 1.0,
+      "catboost": 0.9739648456320407,
+      "xgb": 0.9869391822019649,
+      "linear": 0.9380319636351678
+    },
+    "catboost": {
+      "lgbm": 0.9739648456320407,
+      "catboost": 1.0,
+      "xgb": 0.9795647250753441,
+      "linear": 0.946963956224187
+    },
+    "xgb": {
+      "lgbm": 0.9869391822019649,
+      "catboost": 0.979564725075344,
+      "xgb": 1.0,
+      "linear": 0.9415024307590172
+    },
+    "linear": {
+      "lgbm": 0.9380319636351678,
+      "catboost": 0.946963956224187,
+      "xgb": 0.9415024307590173,
+      "linear": 1.0
+    }
+  },
+  "gbdt_ensemble": {
+    "best_strategy": "weighted_rank_avg",
+    "gbdt_ensemble_oof_auc": 0.762740277296605,
+    "strategies": {
+      "weighted_prob_blend": {
+        "oof_auc": 0.7626762480662705,
+        "mean_weights": [
+          0.199466625135081,
+          0.3662281252165268,
+          0.43430524964839223
+        ]
+      },
+      "weighted_rank_avg": {
+        "oof_auc": 0.762740277296605,
+        "mean_weights": [
+          0.1695556294701916,
+          0.4093286149884957,
+          0.4211157555413127
+        ]
+      },
+      "logit_stacking": {
+        "oof_auc": 0.7626231113539533,
+        "mean_coefs": [
+          0.24767927097288292,
+          0.3807264308490278,
+          0.38223127692514397
+        ]
+      }
+    }
+  },
+  "linear_experiment": {
+    "status": "discarded_non_official",
+    "n_numeric_features": 162,
+    "linear_oof_auc": 0.7520296789959677,
+    "linear_fold_aucs": [
+      0.7492491244037466,
+      0.7531258351895656,
+      0.7574976496460951,
+      0.7486150751110946,
+      0.7525116188954476
+    ],
+    "ensemble_4m_oof_auc": 0.7626167683804556,
+    "ensemble_4m_mean_coefs": [
+      0.22174180600853713,
+      0.36178257363200295,
+      0.3804006653285857,
+      0.04988370527994609
+    ],
+    "promotion_margin": 5e-05
+  },
+  "champion_decision": {
+    "champion_label": "Official 3-GBDT Ensemble (weighted_rank_avg)",
+    "linear_promoted": false,
+    "reason": "4-model stacking (0.762617) did not exceed 3-GBDT ensemble (0.762740) by > 0.000050; linear experiment documented as non-official (discarded)."
+  },
+  "final_oof_roc_auc": 0.762740277296605,
+  "lift_vs_ml01_baseline": 0.00440727729660495,
+  "submission_validation": {
+    "rows": 61500,
+    "cols": 2,
+    "null_count": 0,
+    "nan_count": 0,
+    "min_prob": 3.898378033585923e-05,
+    "max_prob": 0.9999702371608505,
+    "mean_prob": 0.5,
+    "std_prob": 0.28771472771299866
+  },
+  "outputs": {
+    "submission_csv": "output/submission.csv",
+    "oof_linear_parquet": "output/oof_linear.parquet",
+    "test_linear_parquet": "output/test_linear.parquet"
+  }
+}

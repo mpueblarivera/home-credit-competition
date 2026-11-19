@@ -1,0 +1,100 @@
+{
+  "experiment_id": "B1_ext_imputation",
+  "run_name": "exp_b1_ext_imputation",
+  "baseline_benchmark": {
+    "oof_roc_auc": 0.7583328039821513,
+    "std_fold_roc_auc": 0.0032976632409872256,
+    "source": "reports/baseline_metrics.json"
+  },
+  "cv_config": {
+    "strategy": "stratified_kfold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "oof_roc_auc": 0.759272150682573,
+  "mean_fold_roc_auc": 0.759341811787232,
+  "std_fold_roc_auc": 0.003239823670015461,
+  "fold_roc_aucs": [
+    0.7560932207547126,
+    0.7589187042706782,
+    0.7649830003941164,
+    0.7563586337528843,
+    0.760355499763769
+  ],
+  "delta_oof_auc": 0.0009393467004217282,
+  "delta_std": -5.783957097176473e-05,
+  "promoted": true,
+  "verdict": "PROMOTED",
+  "added_features": [
+    "EXT_SOURCE_1_OOF_HAT",
+    "EXT_SOURCE_1_IMPUTED",
+    "EXT_SOURCE_1_RESIDUAL",
+    "EXT_SOURCE_3_OOF_HAT",
+    "EXT_SOURCE_3_IMPUTED",
+    "EXT_SOURCE_3_RESIDUAL",
+    "EXT_SOURCE_IMPUTED_MEAN"
+  ],
+  "added_feature_count": 7,
+  "added_features_gain_share": 35.63859461292721,
+  "added_features_gain_ranking": [
+    {
+      "feature": "EXT_SOURCE_IMPUTED_MEAN",
+      "mean_gain": 70106.12796859742,
+      "gain_pct": 28.9453698131689,
+      "overall_rank": 1,
+      "added_rank": 1
+    },
+    {
+      "feature": "EXT_SOURCE_3_OOF_HAT",
+      "mean_gain": 6899.939870929718,
+      "gain_pct": 2.8488424199115747,
+      "overall_rank": 5,
+      "added_rank": 2
+    },
+    {
+      "feature": "EXT_SOURCE_3_IMPUTED",
+      "mean_gain": 2386.991791439056,
+      "gain_pct": 0.9855395262330063,
+      "overall_rank": 15,
+      "added_rank": 3
+    },
+    {
+      "feature": "EXT_SOURCE_1_IMPUTED",
+      "mean_gain": 2055.895446109772,
+      "gain_pct": 0.8488366952959214,
+      "overall_rank": 20,
+      "added_rank": 4
+    },
+    {
+      "feature": "EXT_SOURCE_1_OOF_HAT",
+      "mean_gain": 1664.5582304954528,
+      "gain_pct": 0.6872616553409812,
+      "overall_rank": 27,
+      "added_rank": 5
+    },
+    {
+      "feature": "EXT_SOURCE_3_RESIDUAL",
+      "mean_gain": 1606.7019570350649,
+      "gain_pct": 0.6633739970171199,
+      "overall_rank": 30,
+      "added_rank": 6
+    },
+    {
+      "feature": "EXT_SOURCE_1_RESIDUAL",
+      "mean_gain": 1597.0054405212402,
+      "gain_pct": 0.6593705059597065,
+      "overall_rank": 31,
+      "added_rank": 7
+    }
+  ],
+  "feature_count": 176,
+  "categorical_feature_count": 8,
+  "best_iterations": [
+    372,
+    332,
+    406,
+    319,
+    428
+  ],
+  "mlflow_run_id": "8da9cf1cad994e0d937aed96200982d8"
+}

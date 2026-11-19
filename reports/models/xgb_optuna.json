@@ -1,0 +1,63 @@
+{
+  "model_family": "xgboost",
+  "run_name": "xgb_optuna_v2",
+  "seed": 42,
+  "n_trials": 25,
+  "n_features": 170,
+  "best_trial_number": 3,
+  "best_trial_roc_auc": 0.761681924791247,
+  "best_params": {
+    "max_depth": 4,
+    "min_child_weight": 42,
+    "subsample": 0.7282266451527921,
+    "colsample_bytree": 0.6824279936868144,
+    "reg_alpha": 2.267398652378039,
+    "reg_lambda": 0.2880416977880551,
+    "gamma": 2.571172192068058
+  },
+  "final_training_config": {
+    "tree_method": "hist",
+    "eval_metric": "auc",
+    "n_jobs": 4,
+    "learning_rate": 0.02,
+    "n_estimators": 3500,
+    "early_stopping_rounds": 120
+  },
+  "oof_roc_auc": 0.7618610490847577,
+  "fold_roc_aucs": [
+    0.7595995194524916,
+    0.7616755163726455,
+    0.7682211220953682,
+    0.7584042163657091,
+    0.7616021540037212
+  ],
+  "fold_std": 0.003394360097862104,
+  "best_iterations": [
+    1166,
+    1216,
+    1362,
+    1220,
+    808
+  ],
+  "elapsed_seconds": 5065.525586106001,
+  "datasets": {
+    "train_fe_v2": {
+      "train_fe_v2_path": "data/processed/train_fe_v2.parquet",
+      "train_fe_v2_sha256": "882b09609f7d1392d8263a3bdbf4ae13fcd57fb75f0a056e5c6fc0c709e9a51f",
+      "train_fe_v2_rows": 171202,
+      "train_fe_v2_cols": 172,
+      "train_fe_v2_shape": "171202x172"
+    },
+    "test_fe_v2": {
+      "test_fe_v2_path": "data/processed/test_fe_v2.parquet",
+      "test_fe_v2_sha256": "0640133c0a88ccb9475ebb14f7b981e11b758f98613bc0581a32f73c0737bf15",
+      "test_fe_v2_rows": 61500,
+      "test_fe_v2_cols": 171,
+      "test_fe_v2_shape": "61500x171"
+    }
+  },
+  "outputs": {
+    "oof_parquet": "output/oof_xgb_optuna.parquet",
+    "test_parquet": "output/test_xgb_optuna.parquet"
+  }
+}

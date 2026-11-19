@@ -1,0 +1,26 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & MLflow
+input/
+data/raw/
+data/processed/
+output/
+mlruns/
+mlartifacts/
+mlflow.db
+*.db
+*.sqlite
+*.png
+
+# OS
+.DS_Store
+Thumbs.db

@@ -100,6 +100,10 @@ uv sync
 uv run pytest -q
 uv run ruff check src tests
 
-# 3. Execute final meta-ensemble pipeline (requires Kaggle CSVs in input/)
+# 3. Download competition data from Kaggle into input/
+#    Dataset: https://www.kaggle.com/c/home-credit-default-risk/overview/description
+#    (Place application_train.csv and application_test.csv inside input/)
+
+# 4. Execute final meta-ensemble pipeline
 uv run python -m src.ensemble_v3
 ```

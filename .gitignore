@@ -24,6 +24,7 @@ mlflow.db
 *.sqlite
 *.png
 mlflow.db*
+catboost_info/
 
 # OS
 .DS_Store

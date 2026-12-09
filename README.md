@@ -7,7 +7,7 @@
 [![Pytest](https://img.shields.io/badge/Tests-21%20Test%20Suites-0A9EDC?logo=pytest&logoColor=white)](tests/)
 [![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=astral&logoColor=white)](uv.lock)
 
-Modular ML and MLOps pipeline developed for the GCI Global Home Credit Default Risk Competition, finishing Rank #1,013 of 9,001 (Top 11.3%) on `171,202` train and `61,500` test applications. The codebase implements an evidence-gated ablation harness, leakage-free Out-of-Fold (OOF) imputation, `MLflow` experiment tracking, `Optuna` hyperparameter tuning, and a regime-aware meta-ensemble (`logit_stacking`) verified by 21 `pytest` suites.
+Modular ML and MLOps pipeline for consumer credit default prediction (`171,202` train and `61,500` test applications), lifting 5-fold OOF ROC-AUC by `+0.0376` (`0.7280` to `0.7656`). The codebase prioritizes modular, leakage-free engineering and complexity gates over leaderboard-only heuristics, combining an evidence-gated ablation harness, OOF imputation, `MLflow` tracking, `Optuna` tuning, a regime-aware meta-ensemble (`logit_stacking`), and 21 `pytest` suites. Validated externally in the GCI Global Home Credit competition (Top 12% of 9,001 participants).
 
 Feature engineering (`src/features.py`, `src/features_v2.py`) builds 170 pruned predictors in `Polars`/`Parquet`, combining financial burden ratios (`CREDIT_TO_ANNUITY`, `CREDIT_TO_GOODS`, `ANNUITY_TO_GOODS`), employment and age dynamics, informative missingness flags, and leakage-free OOF imputation of `EXT_SOURCE_1` and `EXT_SOURCE_3`.
 

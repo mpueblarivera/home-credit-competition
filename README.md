@@ -7,7 +7,9 @@
 [![Pytest](https://img.shields.io/badge/Tests-21%20Test%20Suites-0A9EDC?logo=pytest&logoColor=white)](tests/)
 [![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=astral&logoColor=white)](uv.lock)
 
-Production-structured **Machine Learning & MLOps** pipeline for consumer credit default prediction (`171,202` train / `61,500` test applications). Rather than relying on monolithic notebooks or unvalidated feature dumps, this repository implements an **evidence-gated ablation harness**, **leakage-free Out-of-Fold (OOF) imputation**, **MLflow experiment tracking**, **Optuna hyperparameter optimization**, and a **Regime-Aware Expert Meta-Ensemble (`logit_stacking`)** backed by **21 `pytest` suites**.
+Modular **Machine Learning & MLOps** pipeline developed for the **GCI Global Home Credit Default Risk Competition**, achieving **Rank #1,013 of 9,001 (Top 11.3%)** on `171,202` train / `61,500` test applications. Rather than relying on monolithic notebooks or unvalidated feature dumps, this repository implements an **evidence-gated ablation harness**, **leakage-free Out-of-Fold (OOF) imputation**, **MLflow experiment tracking**, **Optuna hyperparameter optimization**, and a **Regime-Aware Expert Meta-Ensemble (`logit_stacking`)** backed by **21 `pytest` suites**.
+
+**Key Feature Engineering (`src/features.py`, `src/features_v2.py`):** 170 pruned predictors built with Polars/Parquet, combining financial burden ratios (`CREDIT_TO_ANNUITY`, `CREDIT_TO_GOODS`, `ANNUITY_TO_GOODS`), employment/age dynamics, informative missingness flags, and leakage-free OOF imputation of `EXT_SOURCE_1`/`EXT_SOURCE_3`.
 
 > **Branch note:** This `main` branch holds the curated, production-oriented ML codebase and experiment reports. Original competition starter notebooks and raw logs are preserved in the `dev` branch.
 
